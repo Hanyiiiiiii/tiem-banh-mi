@@ -279,6 +279,79 @@
     filter: url(#crayon-wobble);
     opacity: 0.85;
   }
+
+  /* ===== THÊM MỚI: Ngày >70 — TÍM ===== */
+  .day.purple::before {
+    content: '';
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    right: 5%;
+    bottom: 5%;
+    border-radius: 50%;
+    background: 
+      radial-gradient(circle at 30% 40%, rgba(123,31,162,0.55) 0%, rgba(123,31,162,0.35) 60%, rgba(123,31,162,0.55) 100%);
+    z-index: 1;
+    mask-image: 
+      repeating-linear-gradient(45deg, black, black 2px, transparent 2px, transparent 3px),
+      repeating-linear-gradient(-45deg, black, black 3px, transparent 3px, transparent 4px);
+    mask-composite: intersect;
+    -webkit-mask-image: 
+      repeating-linear-gradient(45deg, black, black 2px, transparent 2px, transparent 3px),
+      repeating-linear-gradient(-45deg, black, black 3px, transparent 3px, transparent 4px);
+    -webkit-mask-composite: source-in;
+  }
+  .day.purple .dot { background: #7B1FA2; }
+  .day.purple::after {
+    content: '';
+    position: absolute;
+    top: 2%;
+    left: 2%;
+    right: 2%;
+    bottom: 2%;
+    border-radius: 50%;
+    border: 2.5px solid #7B1FA2;
+    z-index: 2;
+    filter: url(#crayon-wobble);
+    opacity: 0.85;
+  }
+
+  /* ===== THÊM MỚI: Ngày >100 — HỒNG ===== */
+  .day.pink::before {
+    content: '';
+    position: absolute;
+    top: 5%;
+    left: 5%;
+    right: 5%;
+    bottom: 5%;
+    border-radius: 50%;
+    background: 
+      radial-gradient(circle at 30% 40%, rgba(233,30,99,0.55) 0%, rgba(233,30,99,0.35) 60%, rgba(233,30,99,0.55) 100%);
+    z-index: 1;
+    mask-image: 
+      repeating-linear-gradient(45deg, black, black 2px, transparent 2px, transparent 3px),
+      repeating-linear-gradient(-45deg, black, black 3px, transparent 3px, transparent 4px);
+    mask-composite: intersect;
+    -webkit-mask-image: 
+      repeating-linear-gradient(45deg, black, black 2px, transparent 2px, transparent 3px),
+      repeating-linear-gradient(-45deg, black, black 3px, transparent 3px, transparent 4px);
+    -webkit-mask-composite: source-in;
+  }
+  .day.pink .dot { background: #E91E63; }
+  .day.pink::after {
+    content: '';
+    position: absolute;
+    top: 2%;
+    left: 2%;
+    right: 2%;
+    bottom: 2%;
+    border-radius: 50%;
+    border: 2.5px solid #E91E63;
+    z-index: 2;
+    filter: url(#crayon-wobble);
+    opacity: 0.85;
+  }
+  /* ===== HẾT PHẦN THÊM MỚI ===== */
   
   .day.green::before {
     content: '';
@@ -849,7 +922,10 @@
   
   <div class="calendar" id="calendar"></div>
   
+  <!-- ===== THÊM MỚI: 2 dòng legend cho tím/hồng ===== -->
   <div class="legend">
+    <span><div class="swatch" style="background:#F8BBD0; color:#E91E63"></div> &gt;100</span>
+    <span><div class="swatch" style="background:#E1BEE7; color:#7B1FA2"></div> &gt;70</span>
     <span><div class="swatch" style="background:#BBDEFB; color:#1976D2"></div> ≥50</span>
     <span><div class="swatch" style="background:#C8E6C9; color:#2E7D32"></div> 28-49</span>
     <span><div class="swatch" style="background:#FFF3B0; color:#F9A825"></div> 20-27</span>
@@ -1081,7 +1157,10 @@ function renderCalendar() {
     
     if (dayData && !isDayEmpty(dayData)) {
       const sold = dayData.tongBanhBan;
-      if (sold >= 50) dayEl.classList.add('blue-sale');
+      // ===== SỬA: ưu tiên >100 → >70 → ≥50 → 28-49 → 20-27 → <20 =====
+      if (sold > 100) dayEl.classList.add('pink');
+      else if (sold > 70) dayEl.classList.add('purple');
+      else if (sold >= 50) dayEl.classList.add('blue-sale');
       else if (sold >= 28) dayEl.classList.add('green');
       else if (sold >= 20) dayEl.classList.add('yellow');
       else dayEl.classList.add('red');
@@ -1400,6 +1479,8 @@ function showMonthSummary() {
   let tongBanh = 0;
   let tongChiPhiHangNgay = 0; 
   let ngaySieuTot = 0, ngayTot = 0, ngayThuong = 0, ngayE = 0, soNgay = 0;
+  // ===== THÊM MỚI: biến đếm tím/hồng =====
+  let ngayPurple = 0, ngayPink = 0;
   let bestDay = null, worstDay = null;
   
   let tongBanhKhong = 0;
@@ -1425,7 +1506,10 @@ function showMonthSummary() {
     tongBanh30 += r.banh30 || 0;
     tongNuoc += r.nuoc || 0;
     
-    if (r.tongBanhBan >= 50) ngaySieuTot++;
+    // ===== SỬA: thêm nhánh đếm hồng/tím =====
+    if (r.tongBanhBan > 100) ngayPink++;
+    else if (r.tongBanhBan > 70) ngayPurple++;
+    else if (r.tongBanhBan >= 50) ngaySieuTot++;
     else if (r.tongBanhBan >= 28) ngayTot++;
     else if (r.tongBanhBan >= 20) ngayThuong++;
     else ngayE++;
@@ -1496,6 +1580,10 @@ function showMonthSummary() {
     <div class="section-title">📅 THỐNG KÊ NGÀY</div>
     <div class="result-row"><span class="label">Số ngày có dữ liệu</span><span class="value">${soNgay} ngày</span></div>
     <div class="result-row"><span class="label">Trung bình bán/ngày</span><span class="value">${soNgay ? Math.round(tongBanh/soNgay) : 0} cái</span></div>
+    <!-- ===== THÊM MỚI: 2 dòng thống kê hồng/tím ===== -->
+    <div class="result-row"><span class="label">🌸 Ngày kỷ lục (&gt;100)</span><span class="value">${ngayPink} ngày</span></div>
+    <div class="result-row"><span class="label">🟣 Ngày bùng nổ (&gt;70)</span><span class="value">${ngayPurple} ngày</span></div>
+    <!-- ===== HẾT PHẦN THÊM MỚI ===== -->
     <div class="result-row"><span class="label">🔵 Ngày siêu tốt (≥50)</span><span class="value">${ngaySieuTot} ngày</span></div>
     <div class="result-row"><span class="label">🟢 Ngày tốt (28-49)</span><span class="value">${ngayTot} ngày</span></div>
     <div class="result-row"><span class="label">🟡 Ngày thường (20-27)</span><span class="value">${ngayThuong} ngày</span></div>
