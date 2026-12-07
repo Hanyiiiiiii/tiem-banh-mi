@@ -1158,8 +1158,8 @@ function renderCalendar() {
     if (dayData && !isDayEmpty(dayData)) {
       const sold = dayData.tongBanhBan;
       // ===== SỬA: ưu tiên >100 → >70 → ≥50 → 28-49 → 20-27 → <20 =====
-      if (sold > 100) dayEl.classList.add('pink');
-      else if (sold > 70) dayEl.classList.add('purple');
+      if (sold >= 100) dayEl.classList.add('pink');
+      else if (sold >= 70) dayEl.classList.add('purple');
       else if (sold >= 50) dayEl.classList.add('blue-sale');
       else if (sold >= 28) dayEl.classList.add('green');
       else if (sold >= 20) dayEl.classList.add('yellow');
